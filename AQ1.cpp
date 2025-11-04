@@ -1,104 +1,24 @@
-#include <iostream>
+#include<bits/stdc++.h>
 using namespace std;
 
-#define MAX 100
+int diffEqualToK(vector<int> arr, int k){
+     int n = arr.size();
+     int count = 0;
 
-class Stack {
-    int arr[MAX];
-    int top;
+     for(int i=0;i<n;i++){
+          for(int j =i+1;j<n;j++){
+               if(abs(arr[i]-arr[j]) == k){
+                    count++;
+               }
+          }
+     }
+     return count;
+}
 
-public:
-    Stack() {
-        top = -1;
-    }
+int main(){
+   vector<int> arr = {1, 4, 1, 4, 5};
+    int k = 3;
 
-    bool isEmpty() {
-        return top == -1;
-    }
-
-    bool isFull() {
-        return top == MAX - 1;
-    }
-
-    void push(int val) {
-        if (isFull()) {
-            cout << "Stack overflow\n";
-            return;
-        }
-        arr[++top] = val;
-        cout << "Pushed: " << val << endl;
-    }
-
-    void pop() {
-        if (isEmpty()) {
-            cout << "Stack underflow\n";
-            return;
-        }
-        cout << "Popped: " << arr[top--] << endl;
-    }
-
-    void peek() {
-        if (isEmpty()) {
-            cout << "Stack is empty\n";
-        } else {
-            cout << "Top element: " << arr[top] << endl;
-        }
-    }
-
-    void display() {
-        if (isEmpty()) {
-            cout << "Stack is empty\n";
-            return;
-        }
-
-        for (int i = top; i >= 0; --i) {
-            cout << arr[i] << " ";
-        }
-        cout << endl;
-    }
-};
-
-int main() {
-    Stack s;
-    int choice, val;
-
-    while (true) {
-        cout << "\n1. Push\n2. Pop\n3. isEmpty\n4. isFull\n5. Peek\n6. Display\n7. Exit\n";
-        cin >> choice;
-
-        switch (choice) {
-            case 1:
-                cin >> val;
-                s.push(val);
-                break;
-
-            case 2:
-                s.pop();
-                break;
-
-            case 3:
-                cout << (s.isEmpty() ? "Stack is empty" : "Stack is not empty") << endl;
-                break;
-
-            case 4:
-                cout << (s.isFull() ? "Stack is full" : "Stack is not full") << endl;
-                break;
-
-            case 5:
-                s.peek();
-                break;
-
-            case 6:
-                s.display();
-                break;
-
-            case 7:
-                return 0;
-
-            default:
-                cout << "Invalid choice\n";
-        }
-    }
-
+    cout << diffEqualToK(arr, k);
     return 0;
 }

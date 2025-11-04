@@ -1,56 +1,35 @@
-#include <iostream>
+
+#include<bits/stdc++.h>
 using namespace std;
 
-#define MAX 1000
+void bubbleSort(vector<int> &arr){
+     int n = arr.size();
+     for(int i=n-1;i>=0;i--){
+          int didSwap = 0;
+          for(int j=0;j<=i-1;j++){
+               if(arr[j]>arr[j+1]){
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                    didSwap = 1;
+               }
+          }
+     if(didSwap == 0){
+          break;// leave the loop since the thing is sorted already
+     }     
+     
+     }
 
-class Stack {
-    char arr[MAX];
-    int top;
+}
 
-public:
-    Stack() {
-        top = -1;
-    }
-
-    bool isFull() {
-        return top == MAX - 1;
-    }
-
-    bool isEmpty() {
-        return top == -1;
-    }
-
-    void push(char c) {
-        if (!isFull()) {
-            arr[++top] = c;
-        }
-    }
-
-    char pop() {
-        if (!isEmpty()) {
-            return arr[top--];
-        }
-        return '\0'; 
-    }
-};
-
-int main() {
-    string str;
-    cout << "Enter a string: ";
-    cin >> str;
-
-    Stack s;
-
-    for (int i = 0; i < str.length(); i++) {
-        s.push(str[i]);
-    }
-
-    string reversed = "";              // output string
-    while (!s.isEmpty()) {
-        reversed += s.pop();
-    }
-
-    cout << "Reversed string: " << reversed << endl;
-
-    return 0;
+int main(){
+     
+     vector<int> arr = {64,34,25,12,22,11,90};
+     int n = arr.size();
+     bubbleSort(arr);
+     
+     for(int i=0 ; i<n ; i++){
+          cout << arr[i] << " ";
+     }
+     return 0;
 }
