@@ -1,23 +1,38 @@
-
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
-int missingNumber (vector<int> arr){
-     int n = arr.size();
-     int sum = (n*(n+1))/2;
-     int sumOfArrayElements = 0;
-     for(int i = 0 ; i < n ; i++){
-          sumOfArrayElements += arr[i];
-     }
-     return sum - sumOfArrayElements;
+bool isMatching(char open, char close) {
+    return (open == '(' && close == ')') ||
+           (open == '{' && close == '}') ||
+           (open == '[' && close == ']');
 }
 
-int main(){
+int main() {
+    char expr[100];
+    cout << "Enter expression: ";
+    cin >> expr;
 
-     vector<int> arr = {0,1,2,5,4};
-     int missingNum = missingNumber(arr);
-     cout<<"The Number missing is:  "<<missingNum;
-     return 0;
+    char stack[100];
+    int top = -1;
 
-     return 0;
+    for (int i = 0; expr[i] != '\0'; i++) {
+        char ch = expr[i];
+
+        if (ch == '(' || ch == '{' || ch == '[') {
+            stack[++top] = ch;
+        } else if (ch == ')' || ch == '}' || ch == ']') {
+            if (top == -1 || !isMatching(stack[top], ch)) {
+                cout << "Not Balanced\n";
+                return 0;
+            }
+            top--;
+        }
+    }
+
+    if (top == -1)
+        cout << "Balanced\n";
+    else
+        cout << "Not Balanced\n";
+
+    return 0;
 }
